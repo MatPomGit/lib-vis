@@ -4,12 +4,12 @@
   "type": "lib",
   "component_id": "lib-vis",
   "display_name": "Computer Vision and Image Acquisition",
-  "version": "0.1.0",
-  "release_status": "scaffold",
+  "version": "0.2.0",
+  "release_status": "development",
   "owner": "MatPomGit",
   "license_spdx": "Apache-2.0",
-  "language": "Python (planned)",
-  "distribution_kind": "unselected",
+  "language": "Python",
+  "distribution_kind": "pypi",
   "package_identifier": "lib_vis",
   "source_paths": [
     "src/lib_vis"

@@ -1,6 +1,8 @@
 # Docelowy kontrakt danych Computer Vision
 
-**PROPOSED / NOT_IMPLEMENTED.** Rejestr `contracts/api.json` celowo ma puste `public_entrypoints`.
+**API referencyjne 0.2.0:** `Frame`, `Modality`, `FrameQuality`, `measure_quality`, `pair_frames`, `CameraIntrinsics`. `Frame` zawiera `sensor_id`, `clock_id`, `timestamp_ns`, `modality`, `width`, `height`, `unit`, `values` (RGB interleaved, row-major). Jednostki: RGB `uint8`, głębia `m`, LWIR `K` lub `raw_count`. Parowanie wymaga wspólnego zegara. Model kamery otworkowej działa na obrazie rektyfikowanym.
+
+Poniższa tabela opisuje **planowane rozszerzenia**, nie bieżące API.
 
 | Typ | Zakres pól / wymagania |
 | --- | --- |
@@ -16,4 +18,4 @@
 
 Przestrzeń obrazu: jednostka px, początek w lewym górnym rogu, jawnie określona orientacja osi. Przestrzeń metryczna: m, wymaga potwierdzonej kalibracji i `frame_id`. Confidence i błąd kalibracji są opcjonalne i nie mogą być wytwarzane sztucznie. Brak `track_id` w typach obserwacji: ścieżki należą do `lib-track`.
 
-Docelowe błędy: `INVALID_IMAGE`, `UNSUPPORTED_FORMAT`, `CALIBRATION_REQUIRED`, `FRAME_MISMATCH`, `TIMEOUT`, `DATA_LOSS`. Nie ma jeszcze działającego SDK ani kontraktów ABI.
+Docelowe błędy: `INVALID_IMAGE`, `UNSUPPORTED_FORMAT`, `CALIBRATION_REQUIRED`, `FRAME_MISMATCH`, `TIMEOUT`, `DATA_LOSS`. Nie ma jeszcze tych kodów błędów ani kontraktów ABI; aktualny kod zgłasza ValueError przy nieprawidłowych parametrach.

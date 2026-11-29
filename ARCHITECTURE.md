@@ -18,4 +18,4 @@ Detekcja pozycji i sylwetek w pojedynczej klatce należy do `lib-vis`; długotrw
 
 Wszystkie operacje powinny ujawniać układ współrzędnych, rozmiar źródła, jednostki px/m, kalibrację (gdy potrzebna), timestamp i niepewność pomiarową. Sam obraz nie pozwala wnioskować o fizycznej skali 3D bez odpowiedniej kalibracji i metody rekonstrukcji.
 
-Opis szczegółowy: [komponenty](docs/architecture/components.md), [przepływ danych](docs/architecture/data-flow.md), [kontrakty](docs/contracts.md), [ADR-0004](docs/adr/0004-boundaries.md). **Implementacja NOT_IMPLEMENTED; E2E NOT_RUN.**
+Opis szczegółowy: [komponenty](docs/architecture/components.md), [przepływ danych](docs/architecture/data-flow.md), [kontrakty](docs/contracts.md), [ADR-0004](docs/adr/0004-boundaries.md). **Implementacja referencyjna:** `formats`, `quality`, `sync`, `calibration`; pozostałe moduły planowane. E2E NOT_RUN. Kod niezależny od ROS 2 i sprzętu.

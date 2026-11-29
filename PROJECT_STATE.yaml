@@ -4,15 +4,14 @@ repository_type: lib
 component_id: lib-vis
 programme: research-autopilot
 owner: MatPomGit
-updated: 2026-11-21
-lifecycle: scaffold
+updated: 2026-11-29
+lifecycle: development
 evidence_status: not_run
 device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
-source_version: 0.1.0
-next_action: implement_core_contract_and_offline_tests
+source_version: 0.2.0
+next_action: verify_migrated_api_and_consumer_integration
 blockers:
-  - no_executable_library
   - verify_third_party_rights_and_release_approval
   - real_environment_e2e_not_run

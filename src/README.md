@@ -1,3 +1,3 @@
-# Planowana struktura źródeł
+# Kod źródłowy
 
-Planowany pakiet `lib_vis` ma katalog w [lib_vis/](lib_vis/README.md). Katalogi zawierają wyłącznie dokumentację; **nie istnieje jeszcze instalowalna biblioteka**.
+`lib_vis/` zawiera pakiet Python z referencyjnymi operacjami RGB, depth i LWIR. Instalacja: `python -m pip install -e .`. Pozostałe funkcje są planowane.
