@@ -14,5 +14,5 @@ source_version: 0.1.0
 next_action: implement_core_contract_and_offline_tests
 blockers:
   - no_executable_library
-  - choose_license_before_distribution
+  - verify_third_party_rights_and_release_approval
   - real_environment_e2e_not_run

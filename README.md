@@ -24,3 +24,7 @@
 [Architektura](ARCHITECTURE.md) · [Kontrakt API](docs/contracts.md) · [Plan testów](docs/testing.md) · [Roadmap](docs/roadmap.md).
 
 Wszystkie funkcje są planowane. Nie opublikowano API, instalowalnego pakietu ani wydania.
+
+## Licencja
+
+Kod własny i własna dokumentacja: [Apache-2.0](LICENSE). Materiały zewnętrzne zachowują własne warunki. Licencja nie oznacza zatwierdzonego wydania.
