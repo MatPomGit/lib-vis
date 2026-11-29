@@ -1,6 +1,6 @@
 # Plan walidacji Computer Vision
 
-Początkowe testy używają syntetycznych obrazów, masek i wzorców kalibracji.
+`tests/test_perception.py` obejmuje walidację ramek, statystyki jakości, parowanie i projekcję/deprojekcję. Poniżej plan dalszych testów syntetycznych i sprzętowych.
 
 1. Dekodowanie RGB/BGR/gray, stride, skala obrazu i zachowanie orientacji.
 2. Resize i crop: odwracalne mapowanie współrzędnych detekcji i punktów.

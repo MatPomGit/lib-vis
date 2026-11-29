@@ -1,5 +1,10 @@
 # Instalacja
 
-**Brak instalowalnego pakietu.** Repozytorium zawiera zaprojektowane moduły w formie opisów, bez runtime, manifestu pakietu, SDK i wydania.
+Python 3.11+, brak zewnętrznych zależności wykonawczych. W katalogu repozytorium:
 
-Po zaimplementowaniu klienta wymagane są Python 3.11+, izolowana instalacja z przypiętego SHA/wydania, zweryfikowane zależności, jawna konfiguracja źródła oraz test minimalnego odczytu. Konfiguracji urządzeń i haseł nie przechowywać w publicznym repo.
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+```
+
+Import: `from lib_vis import Frame, CameraIntrinsics, pair_frames, measure_quality`. Wersja rozwojowa, bez opublikowanego wydania. Nie wymaga kamery ani ROS 2. Konfiguracji urządzeń i haseł nie przechowywać w repozytorium.
