@@ -1,6 +1,6 @@
 # Docelowy kontrakt danych Computer Vision
 
-**PROPOSED / NOT_IMPLEMENTED.** Rejestr `contracts/api.json` celowo ma puste `public_entrypoints`.
+**PROPOSED / PARTIALLY_IMPLEMENTED.** Rejestr `contracts/api.json` celowo ma puste `public_entrypoints`.
 
 | Typ | Zakres pól / wymagania |
 | --- | --- |

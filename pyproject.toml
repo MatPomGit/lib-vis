@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "lib-vis"
+version = "0.2.0"
+description = "Computer vision and transport-neutral image perception primitives"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+[tool.setuptools.packages.find]
+where = ["src"]
