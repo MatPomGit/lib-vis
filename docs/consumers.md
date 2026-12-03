@@ -1,8 +1,8 @@
-# Potencjalni odbiorcy
+# Odbiorcy
 
 - lib-eye (przygotowanie klatek, bez wyznaczania spojrzenia): **PROPOSED**, bez potwierdzonego wdrożenia.
 - lib-exp (bodźce i wideo eksperymentalne): **PROPOSED**, bez potwierdzonego wdrożenia.
 - lib-vlm (przygotowanie obrazu do inferencji): **PROPOSED**, bez potwierdzonego wdrożenia.
-- ARC-Robo (telemetria wizualna robota): **PROPOSED**, bez potwierdzonego wdrożenia.
+- ARC-Robo: **SYNTHETIC_OFFLINE_PASS** w zestawie przypiętych submodułów, bez sprzętu.
 
-Obecnie nie istnieje potwierdzony konsument z przypiętą wersją biblioteki. Przy pierwszym użyciu zapisać repozytorium, wersję/SHA, typ kontraktu i dowód testu integracyjnego.
+[app-robo-perception](https://github.com/MatPomGit/app-robo-perception/blob/74ec876d1adb95c0c4ca27da0fccae31b1f87334/requirements.txt) używa `lib-vis @ 30e2273f36b7e0f0be439af742d45fc54a7bc4a4` do analizy jakości i parowania ramek offline. [CI odbiorcy](https://github.com/MatPomGit/app-robo-perception/actions/runs/46293580715) przeszło; nie potwierdza akwizycji z fizycznych czujników ani gotowości do wydania.
