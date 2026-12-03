@@ -10,3 +10,19 @@
 | V5 | Testy rzeczywistych obrazów i integracja z lib-track | NOT_STARTED |
 
 Wszystkie moduły są rozwojowe. Śledzenie międzyklatkowe i zarządzanie tożsamością pozostają w `lib-track`. Wydanie, wdrożenie Pages i testy sprzętowe wymagają odrębnej kontroli.
+
+## Najbliższe pakiety prac
+
+**Wersja planu:** 1.1.0 · **Data:** 2026-12-03 · **Priorytet:** P0 (odbiór istniejącej integracji)
+
+### Stan i dowody
+
+`app-robo-perception` importuje `Frame`, `measure_quality` i `pair_frames` na pinie `30e2273f36b7e0f0be439af742d45fc54a7bc4a4`. Ten sam pin występuje w zestawie ARC-Robo, którego test offline na ramkach syntetycznych przeszedł. Nie potwierdza to walidacji fizycznej.
+
+### Następny pakiet prac
+
+Utrwalić pin i test odbiorcy dla jakości i parowania. Porównanie semantyki z `lib-prct` wykonywać w zakresie migracji, nie jako warunek ponownego odkrywania istniejącego konsumenta.
+
+### Kryterium odbioru
+
+Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Walidacja sprzętu, zgoda na badanie i wydanie pozostają odrębnymi bramkami, jeśli dotyczą zadania.
