@@ -1,12 +1,13 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "lib-vis"
 version = "0.2.1"
 description = "Computer vision and transport-neutral image perception primitives"
 requires-python = ">=3.11"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{name = "Mateusz Pomianek"}]
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,8 +1,10 @@
 import sys
 import os
 import json
+import re
+import tomllib
 from dataclasses import asdict
-from importlib.metadata import version
+from importlib.metadata import metadata, version
 import unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +66,88 @@ class PublicContractTests(unittest.TestCase):
         if INSTALLED:
             self.assertFalse(Path(lib_vis.__file__).resolve().is_relative_to(ROOT))
             self.assertEqual(version("lib-vis"), contract["api_version"])
+            self.assertEqual(metadata("lib-vis")["License-Expression"], "Apache-2.0")
+            self.assertEqual(set(metadata("lib-vis").get_all("License-File") or []), {"LICENSE", "NOTICE"})
+
+    def test_version_metadata_agrees(self):
+        contract = json.loads((ROOT / "contracts/api.json").read_text())
+        component = json.loads((ROOT / "config/component.json").read_text())
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+        citation = re.search(r'^version:\s*"?([^"\s]+)"?\s*
+        # Independent synthetic input exercising app-robo-perception's
+        # documented JSON Frame -> asdict(quality) -> pair_frames interface.
+        rgb = Frame("rgb", "synthetic", 100, "rgb", 1, 1, "uint8", [0, 128, 255])
+        d = Frame("depth", "synthetic", 105, "depth", 2, 1, "m", [1, 0])
+        self.assertEqual(rgb.values, (0, 128, 255))
+        quality = asdict(measure_quality(d))
+        self.assertEqual(quality, {"valid_fraction": 0.5, "minimum": 1,
+                                   "maximum": 1, "mean": 1})
+        pairs = pair_frames([rgb], [d], 5)
+        self.assertEqual([(b.timestamp_ns - a.timestamp_ns) for a, b in pairs], [5])
+        self.assertEqual(pair_frames([rgb], [d], 4), [])
+        json.dumps(quality, allow_nan=False)
+
+    def test_pairing_order_ties_and_invalid_inputs(self):
+        left = [depth(30), depth(10)]
+        right = [depth(31, sensor="r"), depth(11, sensor="r"), depth(9, sensor="r")]
+        self.assertEqual([(a.timestamp_ns, b.timestamp_ns)
+                          for a, b in pair_frames(left, right, 1)], [(10, 9), (30, 31)])
+        self.assertEqual(pair_frames([], right, 1), [])
+        for tolerance in (-1, True, 1.5):
+            with self.subTest(tolerance=tolerance), self.assertRaises(ValueError):
+                pair_frames(left, right, tolerance)
+        with self.assertRaises(ValueError):
+            pair_frames([depth(10), depth(11, sensor="other")], right, 1)
+
+    def test_frame_owns_immutable_samples(self):
+        samples = [1, 0]
+        frame = Frame("d", "sim", 0, "depth", 2, 1, "m", samples)
+        samples[0] = 9
+        self.assertEqual(frame.values, (1, 0))
+        for value in (True, -1, 256, 1.5, float("nan")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                Frame("rgb", "sim", 0, "rgb", 1, 1, "uint8", (0, 0, value))
+, (ROOT / "CITATION.cff").read_text(), re.M)
+        state = re.search(r'^source_version:\s*"?([^"\s]+)"?\s*
+        # Independent synthetic input exercising app-robo-perception's
+        # documented JSON Frame -> asdict(quality) -> pair_frames interface.
+        rgb = Frame("rgb", "synthetic", 100, "rgb", 1, 1, "uint8", [0, 128, 255])
+        d = Frame("depth", "synthetic", 105, "depth", 2, 1, "m", [1, 0])
+        self.assertEqual(rgb.values, (0, 128, 255))
+        quality = asdict(measure_quality(d))
+        self.assertEqual(quality, {"valid_fraction": 0.5, "minimum": 1,
+                                   "maximum": 1, "mean": 1})
+        pairs = pair_frames([rgb], [d], 5)
+        self.assertEqual([(b.timestamp_ns - a.timestamp_ns) for a, b in pairs], [5])
+        self.assertEqual(pair_frames([rgb], [d], 4), [])
+        json.dumps(quality, allow_nan=False)
+
+    def test_pairing_order_ties_and_invalid_inputs(self):
+        left = [depth(30), depth(10)]
+        right = [depth(31, sensor="r"), depth(11, sensor="r"), depth(9, sensor="r")]
+        self.assertEqual([(a.timestamp_ns, b.timestamp_ns)
+                          for a, b in pair_frames(left, right, 1)], [(10, 9), (30, 31)])
+        self.assertEqual(pair_frames([], right, 1), [])
+        for tolerance in (-1, True, 1.5):
+            with self.subTest(tolerance=tolerance), self.assertRaises(ValueError):
+                pair_frames(left, right, tolerance)
+        with self.assertRaises(ValueError):
+            pair_frames([depth(10), depth(11, sensor="other")], right, 1)
+
+    def test_frame_owns_immutable_samples(self):
+        samples = [1, 0]
+        frame = Frame("d", "sim", 0, "depth", 2, 1, "m", samples)
+        samples[0] = 9
+        self.assertEqual(frame.values, (1, 0))
+        for value in (True, -1, 256, 1.5, float("nan")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                Frame("rgb", "sim", 0, "rgb", 1, 1, "uint8", (0, 0, value))
+, (ROOT / "PROJECT_STATE.yaml").read_text(), re.M)
+        self.assertIsNotNone(citation)
+        self.assertIsNotNone(state)
+        self.assertEqual({component["version"], project["version"], citation.group(1),
+                          state.group(1)}, {contract["api_version"]})
+        self.assertEqual(project["license"], component["license_spdx"])
 
     def test_offline_consumer_contract(self):
         # Independent synthetic input exercising app-robo-perception's

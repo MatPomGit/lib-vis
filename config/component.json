@@ -17,7 +17,14 @@
   "api_contract": "contracts/api.json",
   "dependencies": [],
   "peer_dependencies": [],
-  "consumers": [],
+  "consumers": [
+    {
+      "repository": "MatPomGit/app-robo-perception",
+      "revision": "74ec876d1adb95c0c4ca27da0fccae31b1f87334",
+      "library_pin": "30e2273f36b7e0f0be439af742d45fc54a7bc4a4",
+      "status": "pinned_consumer; candidate_replay_required"
+    }
+  ],
   "supported_platforms": [],
   "compatibility": [],
   "repository_url": "https://github.com/MatPomGit/lib-vis",

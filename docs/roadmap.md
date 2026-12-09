@@ -29,4 +29,6 @@ Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Wali
 
 ## Pakiet stabilizacyjny 0.2.1 (2026-12-09)
 
-Zakres: regresja kontraktu API i syntetycznego interfejsu odbiorcy, build sdist/wheel i clean install. Warunek odbioru: zielone kontrole exact-SHA, niezależna recenzja R2; pełny test aplikacji z kandydatem pozostaje odrębnym dowodem. Bez zmian pinów odbiorców, release, sprzętu i Pages.
+Zakres: regresja kontraktu API i syntetycznego interfejsu odbiorcy, build sdist/wheel i clean install. Warunek odbioru: zielone kontrole exact-SHA, niezależna recenzja R2; test rzeczywistych scenariuszy offline przypiętej aplikacji z kandydatem w CI stanowi odrębny dowód. Bez zmian pinów odbiorców, release, sprzętu i Pages.
+
+Naprawy E4: SPDX/PEP 639, przypięte narzędzia budowania, akcje Node 24, test rzeczywistego odbiorcy i zgodność metadanych. Wynik wymaga CI nowego HEAD; poprzedni dowód: [48409526591](https://github.com/MatPomGit/lib-vis/actions/runs/48409526591).
