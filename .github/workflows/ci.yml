@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -36,7 +36,7 @@ jobs:
           echo "Actual SHA: $actual_sha"
           test "$actual_sha" = "$EXPECTED_SHA"
       - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.11'
       - name: Validate scaffold
@@ -47,6 +47,38 @@ jobs:
         run: python scripts/validate_pages.py
       - name: Run regression tests
         run: python -m unittest discover -s tests -v
+      - name: Build distributions and test isolated wheel installation
+        env:
+          PIP_NO_CACHE_DIR: '1'
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check "build==1.2.2.post1" "packaging==26.4" "pyproject_hooks==1.3.3"
+          python -m pip show build packaging pyproject_hooks
+          python -m build --outdir "$RUNNER_TEMP/lib-vis-dist"
+          python -m venv "$RUNNER_TEMP/lib-vis-venv"
+          installed="$RUNNER_TEMP/lib-vis-venv/bin/python"
+          "$installed" -m pip install --no-index --no-deps "$RUNNER_TEMP"/lib-vis-dist/*.whl
+          "$installed" -m pip check
+          cd "$RUNNER_TEMP"
+          LIB_VIS_INSTALLED_TEST=1 "$installed" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p test_perception.py -v
+          sha256sum "$RUNNER_TEMP"/lib-vis-dist/*
+      - name: Replay pinned consumer against candidate wheel
+        env:
+          CONSUMER_SHA: 74ec876d1adb95c0c4ca27da0fccae31b1f87334
+          GIT_TERMINAL_PROMPT: '0'
+          PYTHONNOUSERSITE: '1'
+        run: |
+          set -euo pipefail
+          consumer="$RUNNER_TEMP/app-robo-perception"
+          git init "$consumer"
+          git -C "$consumer" fetch --no-tags --depth=1 https://github.com/MatPomGit/app-robo-perception.git "$CONSUMER_SHA"
+          git -C "$consumer" checkout --detach FETCH_HEAD
+          test "$(git -C "$consumer" rev-parse HEAD)" = "$CONSUMER_SHA"
+          echo "Consumer SHA: $CONSUMER_SHA"
+          installed="$RUNNER_TEMP/lib-vis-venv/bin/python"
+          cd "$consumer"
+          "$installed" -I -c 'from importlib.metadata import version; import lib_vis; print("Candidate:", version("lib-vis"), lib_vis.__file__)'
+          "$installed" -I -m unittest discover -s tests -p test_perception_cli.py -v
       - name: Build and inspect approved Pages (never deploy)
         run: |
           python -m pip install --disable-pip-version-check "mkdocs==1.6.1"

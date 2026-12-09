@@ -20,3 +20,7 @@ python scripts/validate_documentation.py
 python scripts/validate_pages.py
 python -m unittest discover -s tests -v
 ```
+
+## Pakiet i kontrakt odbiorcy
+
+Kandydat 0.2.1: CI uruchamia testy API zarówno na źródłach, jak i w czystym venv z wheel zbudowanym z sdist. Niezależny syntetyczny scenariusz odtwarza kontrakt `app-robo-perception` (Frame, asdict jakości, granica tolerancji parowania). Osobny krok CI uruchamia rzeczywiste testy offline odbiorcy na przypiętej rewizji aplikacji i wheel kandydata, bez zmiany historycznych pinów. Wynik tego kroku jest odrębnym dowodem. Sprzęt i renderowanie GUI pozostają poza zakresem.

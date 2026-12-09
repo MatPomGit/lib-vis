@@ -1,6 +1,6 @@
 # Docelowy kontrakt danych Computer Vision
 
-**API referencyjne 0.2.0:** `Frame`, `Modality`, `FrameQuality`, `measure_quality`, `pair_frames`, `CameraIntrinsics`. `Frame` zawiera `sensor_id`, `clock_id`, `timestamp_ns`, `modality`, `width`, `height`, `unit`, `values` (RGB interleaved, row-major). Jednostki: RGB `uint8`, głębia `m`, LWIR `K` lub `raw_count`. Parowanie wymaga wspólnego zegara. Model kamery otworkowej działa na obrazie rektyfikowanym.
+**API referencyjne 0.2.1:** `Frame`, `Modality`, `FrameQuality`, `measure_quality`, `pair_frames`, `CameraIntrinsics`. `Frame` zawiera `sensor_id`, `clock_id`, `timestamp_ns`, `modality`, `width`, `height`, `unit`, `values` (RGB interleaved, row-major). Jednostki: RGB `uint8`, głębia `m`, LWIR `K` lub `raw_count`. Parowanie wymaga wspólnego zegara. Model kamery otworkowej działa na obrazie rektyfikowanym.
 
 Poniższa tabela opisuje **planowane rozszerzenia**, nie bieżące API.
 
