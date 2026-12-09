@@ -1,7 +1,15 @@
 import sys
+import os
+import json
+from dataclasses import asdict
+from importlib.metadata import version
 import unittest
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[1]
+INSTALLED = os.environ.get("LIB_VIS_INSTALLED_TEST") == "1"
+if not INSTALLED:
+    sys.path.insert(0, str(ROOT / "src"))
+import lib_vis
 from lib_vis import Frame, measure_quality, pair_frames
 
 def depth(t=0, clock="sim", values=(1.0, 0.0, float("nan"), 3.0), sensor="d"):
@@ -46,3 +54,48 @@ class CameraTests(unittest.TestCase):
         for z in (0, -1, float("nan")):
             with self.assertRaises(ValueError):
                 camera.deproject(1, 2, z)
+
+class PublicContractTests(unittest.TestCase):
+    def test_declared_exports(self):
+        contract = json.loads((ROOT / "contracts/api.json").read_text())
+        self.assertEqual(set(lib_vis.__all__), set(contract["public_entrypoints"]))
+        for name in contract["public_entrypoints"]:
+            self.assertTrue(hasattr(lib_vis, name), name)
+        if INSTALLED:
+            self.assertFalse(Path(lib_vis.__file__).resolve().is_relative_to(ROOT))
+            self.assertEqual(version("lib-vis"), contract["api_version"])
+
+    def test_offline_consumer_contract(self):
+        # Independent synthetic input exercising app-robo-perception's
+        # documented JSON Frame -> asdict(quality) -> pair_frames interface.
+        rgb = Frame("rgb", "synthetic", 100, "rgb", 1, 1, "uint8", [0, 128, 255])
+        d = Frame("depth", "synthetic", 105, "depth", 2, 1, "m", [1, 0])
+        self.assertEqual(rgb.values, (0, 128, 255))
+        quality = asdict(measure_quality(d))
+        self.assertEqual(quality, {"valid_fraction": 0.5, "minimum": 1,
+                                   "maximum": 1, "mean": 1})
+        pairs = pair_frames([rgb], [d], 5)
+        self.assertEqual([(b.timestamp_ns - a.timestamp_ns) for a, b in pairs], [5])
+        self.assertEqual(pair_frames([rgb], [d], 4), [])
+        json.dumps(quality, allow_nan=False)
+
+    def test_pairing_order_ties_and_invalid_inputs(self):
+        left = [depth(30), depth(10)]
+        right = [depth(31, sensor="r"), depth(11, sensor="r"), depth(9, sensor="r")]
+        self.assertEqual([(a.timestamp_ns, b.timestamp_ns)
+                          for a, b in pair_frames(left, right, 1)], [(10, 9), (30, 31)])
+        self.assertEqual(pair_frames([], right, 1), [])
+        for tolerance in (-1, True, 1.5):
+            with self.subTest(tolerance=tolerance), self.assertRaises(ValueError):
+                pair_frames(left, right, tolerance)
+        with self.assertRaises(ValueError):
+            pair_frames([depth(10), depth(11, sensor="other")], right, 1)
+
+    def test_frame_owns_immutable_samples(self):
+        samples = [1, 0]
+        frame = Frame("d", "sim", 0, "depth", 2, 1, "m", samples)
+        samples[0] = 9
+        self.assertEqual(frame.values, (1, 0))
+        for value in (True, -1, 256, 1.5, float("nan")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                Frame("rgb", "sim", 0, "rgb", 1, 1, "uint8", (0, 0, value))

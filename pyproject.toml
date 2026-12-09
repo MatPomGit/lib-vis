@@ -3,9 +3,10 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "lib-vis"
-version = "0.2.0"
+version = "0.2.1"
 description = "Computer vision and transport-neutral image perception primitives"
 requires-python = ">=3.11"
 license = {text = "Apache-2.0"}
+authors = [{name = "Mateusz Pomianek"}]
 [tool.setuptools.packages.find]
 where = ["src"]

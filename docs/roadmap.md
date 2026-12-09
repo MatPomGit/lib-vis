@@ -26,3 +26,7 @@ Utrwalić pin i test odbiorcy dla jakości i parowania. Porównanie semantyki z 
 ### Kryterium odbioru
 
 Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Walidacja sprzętu, zgoda na badanie i wydanie pozostają odrębnymi bramkami, jeśli dotyczą zadania.
+
+## Pakiet stabilizacyjny 0.2.1 (2026-12-09)
+
+Zakres: regresja kontraktu API i syntetycznego interfejsu odbiorcy, build sdist/wheel i clean install. Warunek odbioru: zielone kontrole exact-SHA, niezależna recenzja R2; pełny test aplikacji z kandydatem pozostaje odrębnym dowodem. Bez zmian pinów odbiorców, release, sprzętu i Pages.
